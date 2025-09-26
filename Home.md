@@ -1,7 +1,42 @@
-# Cambios realizados en el codigo 
-## Actividad 3
+#Entregable 
 
-Clase seleccionada: Computer 
+## Actividad 2 Revisión Autocritica 
+**Usabilidad**
+
+* Fortalezas: La interfaz es clara y ordenada gracias a Bootstrap, y los formularios de registro y login son fáciles de usar.
+
+* Debilidades: Falta un feedback más visual para los usuarios, por ejemplo, notificaciones tipo “toast” cuando se agrega o elimina un usuario.
+
+* Posibles aplicaciones de inversión de dependencias: Ahora mismo las vistas dependen directamente de los modelos como Computer o User. Si creamos un repositorio o un servicio intermedio, las vistas solo hablarían con la interfaz, no con el modelo concreto. Así, cambios en la lógica de datos no afectarían la interfaz.
+
+**Compatibilidad**
+
+* Fortalezas: Funciona bien en navegadores modernos como Chrome, Edge y Firefox.
+
+* Debilidades: No existe una app dedicada responsive, pero la interfaz web sí se adapta a distintos tamaños de pantalla.
+
+* Posibles aplicaciones de inversión de dependencias: Las vistas dependen mucho del ORM de Django. Si usamos interfaces y repositorios, podríamos cambiar de SQLite a PostgreSQL o usar una API externa sin tener que modificar las vistas.
+
+**Rendimiento**
+
+* Fortalezas: La base de datos es ligera, las consultas son simples y las páginas cargan rápido.
+
+* Debilidades: Manejar imágenes en /media puede saturar el sistema, y falta optimizar CSS y JS.
+
+* Posibles aplicaciones de inversión de dependencias: Actualmente las vistas hacen cosas como Computer.objects.all() directamente. Con un repositorio que implemente caching o consultas optimizadas, podríamos mejorar el rendimiento sin tocar la vista.
+
+**Seguridad**
+
+* Fortalezas: Se usan @login_required y roles (es_admin) para separar usuarios autorizados de no autorizados.
+
+* Debilidades: Falta cifrado de datos sensibles, control más fino de permisos y validación más estricta en formularios.
+
+* Posibles aplicaciones de inversión de dependencias: La validación de usuarios está en la vista. Si creamos un servicio de seguridad que gestione los roles y permisos, podríamos cambiar las reglas sin modificar todas las vistas.
+
+
+## Actividad 3 Inversión de dependencias 
+
+**Clase seleccionada: Computer**
 
 **Cambios**
 
@@ -29,10 +64,12 @@ por el siguiente
 
 Al aplicar esta inversión de dependencias, si llegamos a cambiar el ORM, la API externa o el sistema de caché, solo tenemos que tocar el repositorio creado. Las vistas y el resto de la app siguen funcionando igual, porque no dependen de la implementación concreta, sino de la interfaz.
 
-## Actividad 4 
+## Actividad 4 Aplicación de patrón de diseño Python
 
-Patrón Seleccionado: Factory Pattern.
+**Patrón Seleccionado: Factory Pattern.**
+
 **Cambios:**
+
 En la app administration se creó el archivo factories.py 
 
 
@@ -59,9 +96,10 @@ Por esta razón, se decidió aplicar el patrón de diseño Factory, que permite 
 
 El uso del patrón Factory mejora la organización y la mantenibilidad del código, ya que al momento de añadir un nuevo tipo de alerta solo se modifica la fábrica y no el resto del sistema. Además, reduce el acoplamiento entre las vistas y los modelos, facilitando la escalabilidad del proyecto en el futuro.
 
-## Actividad 5
-Patron seleccionado: Normalización de modelos 
- Cambios:
+## Actividad 5 Aplicación de patrón de Diseño Django
+**Patron seleccionado: Normalización de modelos**
+
+**Cambios:**
 
 Este era el User Models antes 
 
