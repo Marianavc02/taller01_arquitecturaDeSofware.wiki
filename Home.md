@@ -120,3 +120,47 @@ Y se modificó a esto
 **Justificación:**
 
 Al normalizar el modelo, el campo purchase_date ahora se muestra con un calendario propio del navegador, así los usuarios pueden seleccionar la fecha fácilmente en lugar de escribirla manualmente. Esto disminuye la aparición de errores ya que no se debe ingresar la fecha manualmente, cada navegador muestra su calendario y siempre será una fecha válida, la interfaz será más amigable con el usuario y garantizamos que la fecha se guarde en la base de datos con el formato correcto. 
+
+## Bono 
+
+**Cambios en el código**
+
+Administration models antes 
+![MODEL ANTES](https://github.com/user-attachments/assets/df91cf96-f534-41f7-b14b-5f24db87ff72)
+
+Administration models ahora:
+![MODEL ACTUAL](https://github.com/user-attachments/assets/94ae620f-3fb2-450a-8cc1-31bf6524e643)
+
+Se implementa el patrón Observer
+
+El Observer se aplica con signals de Django (post_save, post_delete).
+
+Creación del archivo observers.py
+![OBSERVERS](https://github.com/user-attachments/assets/58cfddfd-1369-42f3-9c70-5e5825baa85d)
+
+Con el siguiente contenido
+![PBSER](https://github.com/user-attachments/assets/11851d86-2a28-4b24-8191-1fc6a8fb969f)
+
+Administrations Apps Antes 
+![admin apps antes](https://github.com/user-attachments/assets/8d482417-097a-4d86-8d4c-fd8dd2cf2230)
+
+Administration Apps ahora:
+
+![WhatsApp Image 2025-09-29 at 8 22 41 PM](https://github.com/user-attachments/assets/3b453d9a-884f-4d73-9353-35e69674c071)
+
+Se añade el siguiente codigo a Administrations views
+![WhatsApp Image 2025-09-29 at 8 25 09 PM](https://github.com/user-attachments/assets/9bd3b51f-ba63-4120-b41e-ac7affb7a0f7)
+
+Creamos el template computer_logs.html con el siguiente codigo en su interior 
+![WhatsApp Image 2025-09-29 at 8 26 04 PM](https://github.com/user-attachments/assets/32c1c571-03bf-460d-84f2-088f91a960a9)
+
+Finalmente se añadio urls.py a administration 
+
+**Justificación**
+Para el bonus decidimos implementar un sistema de logs para registrar qué acciones se hacen sobre las computadoras, cuándo y en cuál equipo. Esto permite tener un historial claro y asignar responsabilidades si pasa algo importante, como borrar o modificar un recurso.
+
+Para lograrlo usamos el patrón Observer con signals en Django, de manera que cada vez que ocurre una acción en una computadora, automáticamente se genera el registro en los logs sin tener que repetir código. Además, los administradores pueden consultar esos registros fácilmente desde la parte de administración.
+
+Con estas modificaciones logramos seguridad en transparencia el sistema con ayuda del patron observer
+
+
